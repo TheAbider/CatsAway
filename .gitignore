@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.Trashes
+.fseventsd/
+.metadata_never_index
+.Trash-*
+System Volume Information/
+settings.toml
+sd/
