@@ -1,6 +1,6 @@
 # Trinkey Mouse Jiggler
 
-A stealthy, feature-rich mouse jiggler that runs on the [Adafruit Trinkey QT2040](https://www.adafruit.com/product/5056) — a USB-stick form-factor RP2040 board. Also works unchanged on the [Adafruit QT Py RP2040](https://www.adafruit.com/product/4900).
+A stealthy, feature-rich mouse jiggler that runs on the [Adafruit Trinkey QT2040](https://www.adafruit.com/product/5056), a USB-stick form-factor RP2040 board. Also works unchanged on the [Adafruit QT Py RP2040](https://www.adafruit.com/product/4900).
 
 Plug it in. Looks like a Logitech mouse to Windows. Keeps the machine awake. Done.
 
@@ -10,7 +10,7 @@ Plug it in. Looks like a Logitech mouse to Windows. Keeps the machine awake. Don
 - **Spoofed identity.** Enumerates as "Logitech USB Optical Mouse" with a real Logitech VID/PID (046D:C077, the B100). Several other identities included as one-line swaps in `boot.py`.
 - **Randomized timing.** Every interval is randomized; ~7% of the time it inserts a much longer "stepped away" gap.
 - **Human-like motion.** Gaussian-distributed velocities, per-burst directional bias, variable micro-pauses, exact pixel correction on ghost-mode returns so the cursor doesn't drift across the screen over hours.
-- **Single-button surface.** No serial console, no shell — everything is operated from the one button on top.
+- **Single-button surface.** No serial console, no shell; everything is operated from the one button on top.
 
 ## Modes
 
@@ -36,7 +36,7 @@ Everything is one button. Gestures:
 | Double-tap         | bright pulse of mode color | previous mode                                   |
 | Triple-tap         | white double-flash         | toggle LED visibility (full visual stealth)     |
 | Hold ~1 s          | solid amber                | pause / resume current mode (not saved)         |
-| Hold ~3 s          | magenta pulse              | cycle LED brightness — LOW / MED / HIGH         |
+| Hold ~3 s          | magenta pulse              | cycle LED brightness: LOW / MED / HIGH         |
 | Hold ~6 s          | solid red                  | factory reset (wipes saved mode/brightness/LED) |
 
 The LED color while holding tells you which action will fire on release. Keep holding through amber → magenta → red to step up to the next action; release at the color you want. Release before amber appears and it counts as a tap.
@@ -45,7 +45,7 @@ Mode, brightness level, and LED-visibility persist across power cycles. Pause/re
 
 ## Hardware
 
-- **Adafruit Trinkey QT2040** — `https://www.adafruit.com/product/5056`. USB-A stick form factor with a NeoPixel, one button, and a STEMMA QT (I²C) port on the side.
+- **Adafruit Trinkey QT2040**: `https://www.adafruit.com/product/5056`. USB-A stick form factor with a NeoPixel, one button, and a STEMMA QT (I²C) port on the side.
 - **(Optional)** Any I²C 128×32 SSD1306 OLED on the STEMMA QT port. If detected at boot, the code shows live status: current mode, pause flag, brightness level, movement count, uptime.
 
 Also works on the **Adafruit QT Py RP2040** with no code changes.
@@ -73,10 +73,10 @@ That's it. Tap to switch modes; the cursor stays alive.
 
 ## Customization
 
-- **USB identity** — edit `boot.py` and uncomment one of the `IDENTITY = ...` lines (Logitech variants, Microsoft, Dell, HP, Lenovo, Razer all included). Or supply your own VID/PID/strings.
-- **Timing** — the `INTERVALS` dict at the top of `code.py` controls min/max seconds between movements per mode. Shorter = more active. Longer = more stealthy.
-- **LED palette** — the `BASE_COLORS` dict sets each mode's idle color at brightness level `LOW`. The `BRIGHTNESS_LEVELS` tuple sets the multipliers for LOW / MED / HIGH.
-- **Add a mode** — pick a new constant, drop a `BASE_COLORS`/`INTERVALS` entry, write a `jiggle_yours()` function, register it in `MOVERS`, bump `NUM_MODES`, and add a label to `MODE_NAMES`.
+- **USB identity**: edit `boot.py` and uncomment one of the `IDENTITY = ...` lines (Logitech variants, Microsoft, Dell, HP, Lenovo, Razer all included). Or supply your own VID/PID/strings.
+- **Timing**: the `INTERVALS` dict at the top of `code.py` controls min/max seconds between movements per mode. Shorter = more active. Longer = more stealthy.
+- **LED palette**: the `BASE_COLORS` dict sets each mode's idle color at brightness level `LOW`. The `BRIGHTNESS_LEVELS` tuple sets the multipliers for LOW / MED / HIGH.
+- **Add a mode**: pick a new constant, drop a `BASE_COLORS`/`INTERVALS` entry, write a `jiggle_yours()` function, register it in `MOVERS`, bump `NUM_MODES`, and add a label to `MODE_NAMES`.
 
 ## Troubleshooting
 
@@ -88,4 +88,4 @@ That's it. Tap to switch modes; the cursor stays alive.
 
 ## License
 
-MIT — do whatever you want with it.
+MIT: do whatever you want with it.

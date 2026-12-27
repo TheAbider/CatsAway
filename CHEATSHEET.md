@@ -2,7 +2,7 @@
 
 Print this. Tape it inside a drawer. Done.
 
-## Modes  —  tap the button to cycle
+## Modes (tap the button to cycle)
 
 | Color        | Mode      | What it does                                                |
 |--------------|-----------|--------------------------------------------------------------|
@@ -22,14 +22,14 @@ Print this. Tape it inside a drawer. Done.
 | Double-tap (fast)                 | bright color pulse   | Previous mode                               |
 | Triple-tap (fast)                 | white double-flash   | Toggle LED visibility (full visual stealth) |
 | Hold ~1 second                    | solid **amber**      | Pause / resume current mode                 |
-| Hold ~3 seconds                   | **magenta** pulse    | Cycle brightness — LOW / MED / HIGH         |
+| Hold ~3 seconds                   | **magenta** pulse    | Cycle brightness: LOW / MED / HIGH         |
 | Hold ~6 seconds                   | solid **red**        | Factory reset (wipes saved settings)        |
 
 For any hold gesture: keep holding until the LED shows the color of the
 action you want, then **release**. Release before the LED changes color
 and it counts as a tap.
 
-Multi-tap means **fast** — under half a second between taps. Pause longer
+Multi-tap means **fast**: under half a second between taps. Pause longer
 than that and each press is a separate single tap (which cycles modes
 forward).
 
