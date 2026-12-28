@@ -1,91 +1,147 @@
-# Trinkey Mouse Jiggler
+<p align="center">
+  <img src=".github/assets/banner.png" alt="CatsAway" width="100%">
+</p>
+<p align="center">
+  <strong>When the cat's away, the mouse will play.</strong>
+</p>
+<p align="center">
+  Plug it in, and your computer sees an ordinary mouse that never sits still for long.
+</p>
+<p align="center">
+  <a href="#features">Features</a> &bull;
+  <a href="#quick-start">Quick Start</a> &bull;
+  <a href="#modes">Modes</a> &bull;
+  <a href="CHEATSHEET.md">Cheat Sheet</a> &bull;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+<p align="center">
+  <a href="https://github.com/TheAbider/CatsAway/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/TheAbider/CatsAway/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/TheAbider/CatsAway/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/TheAbider/CatsAway?include_prereleases&color=6f42c1"></a>
+  <img alt="CircuitPython 9 or newer" src="https://img.shields.io/badge/CircuitPython-9%2B-3776ab?logo=micropython&logoColor=white">
+  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green">
+</p>
 
-A stealthy, feature-rich mouse jiggler that runs on the [Adafruit Trinkey QT2040](https://www.adafruit.com/product/5056), a USB-stick form-factor RP2040 board. Also works unchanged on the [Adafruit QT Py RP2040](https://www.adafruit.com/product/4900).
+---
 
-Plug it in. Looks like a Logitech mouse to Windows. Keeps the machine awake. Done.
+CatsAway turns an [Adafruit Trinkey QT2040](https://www.adafruit.com/product/5056), a tiny USB stick, into a mouse jiggler: every now and then the pointer moves a little, so the screen doesn't lock and the computer doesn't doze off while you're away from the desk.
 
-## Why it's hard to detect
+There's nothing to install on the computer. No app, no driver, no drive letter: just a mouse.
 
-- **Mouse only.** No mass-storage drive, no serial port, no MIDI device. Just a plain USB HID mouse.
-- **Spoofed identity.** Enumerates as "Logitech USB Optical Mouse" with a real Logitech VID/PID (046D:C077, the B100). Several other identities included as one-line swaps in `boot.py`.
-- **Randomized timing.** Every interval is randomized; ~7% of the time it inserts a much longer "stepped away" gap.
-- **Human-like motion.** Gaussian-distributed velocities, per-burst directional bias, variable micro-pauses, exact pixel correction on ghost-mode returns so the cursor doesn't drift across the screen over hours.
-- **Single-button surface.** No serial console, no shell; everything is operated from the one button on top.
+![One button does it all](docs/images/button.png)
+
+## Features
+
+**Seven ways to move.** From a nudge of a pixel or two that you won't notice, to a hand resting on the mouse, to a wiggle you can see from across the room.
+
+**One button for everything.** Tap for the next mode, hold to pause, to change the brightness, or to start fresh. While you hold, the light shows what letting go will do.
+
+**The pointer stays put.** However long it runs, the pointer never wanders more than about 60 pixels from where you left it. GHOST and WIGGLE come back to the exact pixel.
+
+**No rhythm.** Every break has a different length, and now and then one is a lot longer, like someone who stepped away.
+
+**Sleep is still sleep.** When you put the computer to sleep, the stick leaves it alone. Once it's awake again, the stick carries on by itself.
+
+**It remembers.** Mode, brightness, and whether the light is on survive unplugging.
+
+**A display, if you like.** Plug a small OLED into the STEMMA QT port, and it shows the mode, the number of moves, and the time.
+
+## Quick Start
+
+You need a Trinkey QT2040, or an [Adafruit QT Py RP2040](https://www.adafruit.com/product/4900) and a USB-C cable.
+
+> [!NOTE]
+> Version 3 is a complete rewrite. It passes all its tests on a simulated stick but hasn't run on a real one yet, so it's marked as a beta. If you'd rather have the version that has, take [2.0.0](https://github.com/TheAbider/CatsAway/releases/tag/v2.0.0).
+
+1. **Start the loader.** Hold the button while you plug the stick in. A drive called `RPI-RP2` shows up.
+2. **Install CircuitPython.** Download the latest stable version for the [Trinkey](https://circuitpython.org/board/adafruit_qt2040_trinkey/) or the [QT Py](https://circuitpython.org/board/adafruit_qtpy_rp2040/), and drag the `.uf2` file onto that drive. The stick restarts, and a drive called `CIRCUITPY` shows up.
+3. **Copy CatsAway.** Download [this repo](https://github.com/TheAbider/CatsAway/archive/refs/heads/master.zip), and copy everything inside its `device` folder onto `CIRCUITPY`. Let it replace `code.py`. That's all of it: no libraries needed.
+4. **Eject the drive, unplug the stick, and plug it back in.** The light blinks yellow, turns white, runs through its colors, and settles on green. From now on, your computer sees a mouse and nothing else.
+
+To check that it works, tap until the light is cyan (WIGGLE) and watch the pointer.
 
 ## Modes
 
-Cycle modes by tapping the button. The NeoPixel shows which one you're in.
+Tap the button to go through them. The light shows which one you're in.
 
-| Mode      | LED color | Behavior                                                          |
-|-----------|-----------|-------------------------------------------------------------------|
-| `STEALTH` | green     | 1-3 px nudge in a random direction every 30-120 s. Invisible.     |
-| `NATURAL` | blue      | Bursts of small steps with directional bias, every 5-30 s.        |
-| `GHOST`   | purple    | Moves out, then exactly back. Zero net drift. Every 10-45 s.      |
-| `WIGGLE`  | cyan      | Quick, visible back-and-forth every 2-5 s. Useful for testing.    |
-| `READING` | yellow    | Scroll-wheel ticks + tiny drift every 8-20 s.                     |
-| `HUMAN`   | white     | Weighted random mix of all of the above per movement.             |
-| `OFF`     | breath    | Paused. Slow breathing pulse if the LED is visible.               |
+| Mode | Light | What the pointer does | How often |
+|---|---|---|---|
+| **STEALTH** | green | A nudge of 1 to 3 pixels in any direction. | every 30 to 120 s |
+| **NATURAL** | blue | A short burst of small steps, like a hand resting on the mouse. | every 5 to 30 s |
+| **GHOST** | purple | Out, a short stop, and back to exactly the same pixel. | every 10 to 45 s |
+| **WIGGLE** | cyan | A quick back and forth that you can see. Good for testing. | every 2 to 5 s |
+| **READING** | yellow | A few ticks of the scroll wheel, with a little drift. | every 8 to 20 s |
+| **HUMAN** | white | A mix of all of the above, mostly the small ones. | every 8 to 40 s |
+| **OFF** | breathes blue | Nothing at all. | never |
 
-## Controls
+![Where the pointer goes](docs/images/moves.png)
 
-Everything is one button. Gestures:
+## The Button
 
-| Gesture            | LED feedback while holding | Action                                          |
-|--------------------|----------------------------|--------------------------------------------------|
-| Tap                | bright pulse of mode color | next mode                                       |
-| Double-tap         | bright pulse of mode color | previous mode                                   |
-| Triple-tap         | white double-flash         | toggle LED visibility (full visual stealth)     |
-| Hold ~1 s          | solid amber                | pause / resume current mode (not saved)         |
-| Hold ~3 s          | magenta pulse              | cycle LED brightness: LOW / MED / HIGH         |
-| Hold ~6 s          | solid red                  | factory reset (wipes saved mode/brightness/LED) |
+| Do this | The light | What happens |
+|---|---|---|
+| Tap | flashes in the new color | Next mode |
+| Tap twice | flashes in the new color | Back one mode |
+| Tap three times | blinks white | Light off, or on again |
+| Hold for 1 second | amber | Pause, or carry on |
+| Hold for 3 seconds | pulses magenta | Brightness: low, medium, high |
+| Hold for 6 seconds | red | Start fresh: STEALTH, low, light on |
 
-The LED color while holding tells you which action will fire on release. Keep holding through amber → magenta → red to step up to the next action; release at the color you want. Release before amber appears and it counts as a tap.
+Let go when the light has the color you want. The [cheat sheet](CHEATSHEET.md) has all of this on one page to print.
 
-Mode, brightness level, and LED-visibility persist across power cycles. Pause/resume does not (so unplug-replug always comes back active).
+## Changing Files Later
 
-## Hardware
+Normally the stick hides its drive. To get it back, **plug the stick in first, then press the button** in the first two or three seconds, while the light blinks yellow or turns white. `CIRCUITPY` shows up, and you can edit away. When you're done, eject the drive and plug the stick in again.
 
-- **Adafruit Trinkey QT2040**: `https://www.adafruit.com/product/5056`. USB-A stick form factor with a NeoPixel, one button, and a STEMMA QT (I²C) port on the side.
-- **(Optional)** Any I²C 128×32 SSD1306 OLED on the STEMMA QT port. If detected at boot, the code shows live status: current mode, pause flag, brightness level, movement count, uptime.
+Don't hold the button *while* plugging in: that starts the loader from step 1.
 
-Also works on the **Adafruit QT Py RP2040** with no code changes.
+## Make It Yours
 
-## Setup
+Everything you might want to change is in [`config.py`](device/config.py):
 
-1. **Enter the bootloader.** With the Trinkey unplugged, hold the small button on top, then plug it into a USB port. Keep holding for a second or two. A drive named `RPI-RP2` will appear.
+| Setting | What it does |
+|---|---|
+| `IDENTITY` | The name and IDs the computer sees. Eight more common mice are listed; keep one line active. |
+| `MODES` | The order of the modes, their colors, and how long the breaks are. |
+| `LONG_BREAK` | How many breaks are much longer than usual. |
+| `LEASH` | How far the pointer may wander. |
+| `BRIGHTNESS` | How bright low, medium, and high are. |
+| `TAP_GAP`, `HOLD_...` | How fast taps have to be, and how long the holds take. |
 
-2. **Flash CircuitPython.** Download the latest stable UF2 for the Trinkey QT2040 from `https://circuitpython.org/board/adafruit_trinkey_qt2040/`. Drag the `.uf2` onto the `RPI-RP2` drive. The Trinkey will reboot and a new drive `CIRCUITPY` will appear.
+To add a mode, write a function in [`moves.py`](device/moves.py), add it to the list at the bottom, and give it a line in `MODES` under the same name.
 
-3. **Install the library.** Download the CircuitPython library bundle matching the CircuitPython version you installed: `https://circuitpython.org/libraries`. Open the bundle's `lib/` folder and copy the `adafruit_hid` folder into `CIRCUITPY/lib/`. *(If you've got an OLED, also copy `adafruit_displayio_ssd1306.mpy` and the `adafruit_display_text` folder.)*
+**With a display:** connect a 128x32 OLED with an SSD1306 chip to the STEMMA QT port. From the [CircuitPython libraries](https://circuitpython.org/libraries), copy `adafruit_displayio_ssd1306.mpy` and the `adafruit_display_text` folder into the `lib` folder on `CIRCUITPY`.
 
-4. **Copy the code.** Drag `boot.py` and `code.py` from this repo onto the root of the `CIRCUITPY` drive. Overwrite the default `code.py` that ships with CircuitPython.
+## Good to Know
 
-5. **Eject and replug.** This time, plug in **without** holding the button. The `CIRCUITPY` drive will not appear, no serial port shows up, and the device enumerates as `Logitech USB Optical Mouse` in Device Manager. The LED runs a short color sweep, then settles to the current mode color.
+**Is it your computer?** If it belongs to your employer, their rules apply, and some don't allow jigglers. The stick uses the name of a common mouse, but it isn't invisible: its serial number comes from its own chip.
 
-That's it. Tap to switch modes; the cursor stays alive.
-
-## Getting back in to edit
-
-`boot.py` deliberately disables the drive on a normal boot. Two ways to get back in:
-
-- **Hold the button while plugging in.** Safety hatch. `CIRCUITPY` shows up like normal.
-- **Double-tap the button quickly after a plug-in.** On RP2040 boards this re-enters the UF2 bootloader (the `RPI-RP2` drive) so you can re-flash CircuitPython entirely.
-
-## Customization
-
-- **USB identity**: edit `boot.py` and uncomment one of the `IDENTITY = ...` lines (Logitech variants, Microsoft, Dell, HP, Lenovo, Razer all included). Or supply your own VID/PID/strings.
-- **Timing**: the `INTERVALS` dict at the top of `code.py` controls min/max seconds between movements per mode. Shorter = more active. Longer = more stealthy.
-- **LED palette**: the `BASE_COLORS` dict sets each mode's idle color at brightness level `LOW`. The `BRIGHTNESS_LEVELS` tuple sets the multipliers for LOW / MED / HIGH.
-- **Add a mode**: pick a new constant, drop a `BASE_COLORS`/`INTERVALS` entry, write a `jiggle_yours()` function, register it in `MOVERS`, bump `NUM_MODES`, and add a label to `MODE_NAMES`.
+**The brand names** in `config.py` belong to their owners. CatsAway has nothing to do with any of them.
 
 ## Troubleshooting
 
-- **Drive doesn't show up when I want to edit.** Unplug. Hold the button. Plug back in. Keep holding for ~2 s. Drive should appear.
-- **LED never lights.** Check that you installed CircuitPython for the right board (Trinkey QT2040, not generic RP2040). Make sure `adafruit_hid` is in `CIRCUITPY/lib/`.
-- **Boot animation runs but the cursor doesn't move.** Make sure `code.py` is at the root of `CIRCUITPY`, not inside a subfolder. Check that you're plugged into a port that supplies data, not power-only.
-- **Wrong identity in Device Manager.** Make sure `boot.py` is at the root of `CIRCUITPY` and that the device was fully unplugged and replugged after copying it. `set_usb_identification` only takes effect on the next cold boot.
-- **Want to reset everything.** Hold the button for 6 seconds. The LED goes red. Release; the NVM is wiped and the device restarts in `STEALTH` at brightness `LOW` with LED visible.
+| What you see | What to do |
+|---|---|
+| The light never comes on | Check that you installed CircuitPython for your exact board, and try another USB port. |
+| The colors run, but the pointer doesn't move | Tap to cyan and wait 5 seconds. If the light breathes amber, it's paused: hold for a second. |
+| `CIRCUITPY` doesn't show up | Plug in first, press after. If you see `RPI-RP2` instead, you pressed too early. |
+| The computer still shows the old mouse name | Unplug the stick and plug it in again. The name only changes then. |
+| Something is really stuck | Do steps 1 and 2 again, then copy the files again. |
+
+## Coming From Version 2
+
+Your settings carry over. To get to the drive, plug the stick in and press the button while the light blinks yellow, which works from CircuitPython 10 on. With an older one, do steps 1 and 2 first. (Version 2 told you to hold the button while plugging in. That never worked: it always starts the loader.) Then delete the old `boot.py` and `code.py`, and copy the new files.
+
+## How It's Tested
+
+The tests run the real files on a simulated stick, with a clock that makes an hour pass in a second: every mode, every gesture, two months of uptime, computers that fall asleep in the middle of a move. A second set breaks the program on purpose, one line at a time, to make sure the tests notice.
+
+```
+python -m unittest discover tests
+python tests/breaks.py
+```
+
+CI also runs CatsAway in MicroPython, the language CircuitPython is built on, and compiles it with CircuitPython's own compiler.
 
 ## License
 
-MIT: do whatever you want with it.
+MIT. See [LICENSE](LICENSE).
