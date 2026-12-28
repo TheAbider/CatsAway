@@ -55,7 +55,7 @@ You need a Trinkey QT2040, or an [Adafruit QT Py RP2040](https://www.adafruit.co
 1. **Start the loader.** Hold the button while you plug the stick in. A drive called `RPI-RP2` shows up.
 2. **Install CircuitPython.** Download the latest stable version for the [Trinkey](https://circuitpython.org/board/adafruit_qt2040_trinkey/) or the [QT Py](https://circuitpython.org/board/adafruit_qtpy_rp2040/), and drag the `.uf2` file onto that drive. The stick restarts, and a drive called `CIRCUITPY` shows up.
 3. **Copy CatsAway.** Download [this repo](https://github.com/TheAbider/CatsAway/archive/refs/heads/master.zip), and copy everything inside its `device` folder onto `CIRCUITPY`. Let it replace `code.py`. That's all of it: no libraries needed.
-4. **Eject the drive, unplug the stick, and plug it back in.** The light turns white, runs through its colors, and settles on green. From now on, your computer sees a mouse and nothing else.
+4. **Eject the drive, unplug the stick, and plug it back in.** The light blinks yellow, turns white, runs through its colors, and settles on green. From now on, your computer sees a mouse and nothing else.
 
 To check that it works, tap until the light is cyan (WIGGLE) and watch the pointer.
 

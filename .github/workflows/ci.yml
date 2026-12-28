@@ -19,6 +19,14 @@ jobs:
           python-version: "3.13"
       - name: Run it on a simulated stick
         run: python -m unittest discover tests
+
+  counter-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
       - name: Break it on purpose, and see if the tests notice
         run: python tests/breaks.py -j 4
 
@@ -31,7 +39,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -qq micropython
           micropython tests/micro.py
-      - name: Fetch CircuitPython's compiler
+      - name: Compile it with CircuitPython's own compiler
         run: |
           curl -sSfo mpy-cross https://adafruit-circuit-python.s3.amazonaws.com/bin/mpy-cross/linux-amd64/mpy-cross-linux-amd64-11.0.1.static
-          sha256sum mpy-cross
+          echo "445de97748034b57bd083ed19fe9584ee6053ed24c79285b7d7d3a24768263c7  mpy-cross" | sha256sum --check
+          chmod +x mpy-cross
+          mkdir compiled
+          for file in device/*.py; do ./mpy-cross "$file" -o "compiled/$(basename "$file" .py).mpy"; done
+          ls -l compiled
