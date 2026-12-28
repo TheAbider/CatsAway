@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Run it on a simulated stick
+        run: python -m unittest discover tests
+      - name: Break it on purpose, and see if the tests notice
+        run: python tests/breaks.py -j 4
+
+  on-the-stick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Run it in MicroPython
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq micropython
+          micropython tests/micro.py
+      - name: Fetch CircuitPython's compiler
+        run: |
+          curl -sSfo mpy-cross https://adafruit-circuit-python.s3.amazonaws.com/bin/mpy-cross/linux-amd64/mpy-cross-linux-amd64-11.0.1.static
+          sha256sum mpy-cross
