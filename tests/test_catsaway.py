@@ -438,7 +438,7 @@ class ThePages(unittest.TestCase):
 
     def test_the_quick_start(self):
         with open(os.path.join(HERE, "..", "docs", "quickstart.html"), encoding="utf-8") as f:
-            rows = re.findall(r'class="name">([A-Z]+) .*?class="often">every (.*)', f.read())
+            rows = re.findall(r'class="name">([A-Z]+) .*?class="often">every (.*?)<', f.read())
         self.assertEqual(rows, [(m[0], f"{m[2]} to {m[3]} s") for m in config.MODES[:-1]])
 
 

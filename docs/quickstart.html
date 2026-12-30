@@ -1,39 +1,46 @@
 <!DOCTYPE html>
-<!-- The source of images/quickstart.jpg. To draw it again (one line):
-chrome --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1275,1650 --screenshot=quickstart.png docs/quickstart.html
-and save the result as a JPEG. -->
+<!-- The source of images/quickstart.jpg. After a change: python docs/draw.py -->
 <html lang="en">
 <meta charset="utf-8">
 <title>CatsAway quick start</title>
 <style>
 * { box-sizing: border-box; margin: 0; }
-body { width: 1275px; height: 1650px; padding: 40px 64px; background: #fff; color: #1b1d21; font: 26px/1.3 "Segoe UI", Arial, sans-serif; }
-h1 { font-size: 60px; line-height: 1; }
-.sub { font-size: 29px; color: #555b66; margin-top: 12px; }
-h2 { font-size: 36px; margin: 20px 0 6px; padding-top: 14px; border-top: 3px solid #1b1d21; }
+body { width: 1275px; height: 2085px; padding: 48px; background: #141a27; color: #e6edf3; font: 25px/1.32 "Segoe UI", Arial, sans-serif; }
+h1 { font-size: 54px; line-height: 1; font-weight: 600; }
+h2 { font-size: 33px; font-weight: 600; margin: 28px 0 12px; }
+.sub, span, .often { color: #93a0b0; }
+.sub { font-size: 28px; margin-top: 12px; }
+.panel, .card { background: #0f1521; border: 2px solid #2a3446; border-radius: 18px; }
 svg { display: block; }
+svg { fill: #e6edf3; }
 svg text { font-family: "Segoe UI", Arial, sans-serif; }
-.plug { display: grid; grid-template-columns: 1fr 640px; gap: 24px; align-items: center; }
-.plug p + p { margin-top: 14px; }
-table { width: 100%; border-collapse: collapse; }
-td { padding: 6px 12px 6px 0; border-bottom: 1px solid #d9dce1; vertical-align: middle; }
-tr:last-child td { border-bottom: 0; }
-.modes td:first-child { width: 58px; }
-.name { width: 340px; font-weight: 700; }
-.name span { font-weight: 400; color: #555b66; }
-.often { width: 250px; text-align: right; padding-right: 0; color: #555b66; }
-i { display: block; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #1b1d2155; }
-.do { width: 340px; font-weight: 700; }
-.see { width: 340px; }
-.see i { display: inline-block; vertical-align: -8px; margin-right: 12px; }
-.help td:first-child { width: 500px; font-weight: 700; }
+.plug { display: grid; grid-template-columns: 1fr 640px; gap: 16px; align-items: center; padding: 20px 12px 20px 28px; }
+.plug p + p { margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.card { display: flex; gap: 16px; padding: 14px 18px; grid-column: span 4; }
+.note { color: #93a0b0; font-size: 22px; margin: -6px 0 12px; }
+.note svg { display: inline; vertical-align: -4px; margin-left: 10px; }
+.mode { align-content: start; grid-column: span 4; display: grid; grid-template-columns: 32px 1fr; gap: 0 14px; padding-bottom: 14px; background: #0f1521; border: 2px solid #2a3446; border-radius: 18px; overflow: hidden; }
+.mode svg { grid-column: span 2; width: 100%; border-bottom: 2px solid #2a3446; margin-bottom: 12px; }
+.mode i { margin-left: 18px; }
+.mode div { margin-left: 18px; }
+.off { grid-column: span 12; grid-template-columns: 32px 385px 1fr; padding: 12px 0; }
+i { flex: none; width: 32px; height: 32px; margin-top: 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 18px var(--c); }
+b { font-weight: 600; font-size: 27px; }
+b span { font-weight: 400; font-size: 24px; }
+.hold { margin-top: 14px; padding: 16px 20px 18px; }
+.bar { display: grid; grid-template-columns: 1fr 1.6fr 1.6fr 1.6fr; margin-top: 12px; }
+.bar div { border-top: 14px solid var(--c); padding: 8px 8px 0 0; }
+.help { padding: 6px 24px; }
+.help div { display: grid; grid-template-columns: 480px 1fr; padding: 10px 0; }
+.help div + div { border-top: 2px solid #1d2636; }
 </style>
 
 <h1>CatsAway quick start</h1>
 <p class="sub">It moves the mouse a little now and then, so the screen doesn't lock.</p>
 
 <h2>1. Plug it in</h2>
-<div class="plug">
+<div class="panel plug">
   <div>
     <p>Don't press anything while it starts.</p>
     <p>The light blinks yellow, turns white, and runs through some colors. After about 5 seconds it stays on one color, and it's working.</p>
@@ -42,52 +49,59 @@ i { display: block; width: 32px; height: 32px; border-radius: 50%; border: 2px s
   <svg width="640" height="312" viewBox="0 0 640 312">
     <!-- the way you see it plugged in: the board lies on its back, with the USB end pointing away from you -->
     <g transform="translate(451 -46) rotate(90) scale(.8)">
-      <rect x="296" y="40" width="66" height="16" rx="4" fill="#777"/>
-      <rect x="296" y="272" width="66" height="18" rx="4" fill="#e0522d"/>
-      <path d="M20 104 q0 -12 12 -12 h118 q14 0 14 -14 v-4 q0 -20 20 -20 h232 q20 0 20 20 v180 q0 20 -20 20 h-232 q-20 0 -20 -20 v-4 q0 -14 -14 -14 h-118 q-12 0 -12 -12 z" fill="#24272d"/>
-      <g fill="#fff" stroke="#d9b25f" stroke-width="6"><circle cx="192" cy="82" r="14"/><circle cx="408" cy="82" r="14"/><circle cx="192" cy="246" r="14"/><circle cx="408" cy="246" r="14"/></g>
-      <rect x="236" y="120" width="86" height="86" rx="3" fill="#3f444d"/>
-      <rect x="386" y="126" width="50" height="76" fill="#8b9099"/>
-      <rect x="286" y="56" width="86" height="28" fill="#e9e6df"/>
-      <rect x="286" y="244" width="86" height="28" fill="#e9e6df"/>
-      <circle cx="248" cy="76" r="22" fill="#2fd45a" opacity=".35"/><rect x="238" y="66" width="20" height="20" fill="#2fd45a"/>
+      <rect x="296" y="40" width="66" height="16" rx="4" fill="#93a0b0"/>
+      <rect x="296" y="272" width="66" height="18" rx="4" fill="#ff9d3c"/>
+      <path d="M20 104 q0 -12 12 -12 h118 q14 0 14 -14 v-4 q0 -20 20 -20 h232 q20 0 20 20 v180 q0 20 -20 20 h-232 q-20 0 -20 -20 v-4 q0 -14 -14 -14 h-118 q-12 0 -12 -12 z" fill="#060a12" stroke="#4f5b72" stroke-width="2.5"/>
+      <g fill="#0f1521" stroke="#d9b25f" stroke-width="6"><circle cx="192" cy="82" r="14"/><circle cx="408" cy="82" r="14"/><circle cx="192" cy="246" r="14"/><circle cx="408" cy="246" r="14"/></g>
+      <rect x="236" y="120" width="86" height="86" rx="3" fill="#1d2636"/>
+      <rect x="386" y="126" width="50" height="76" fill="#2a3446"/>
+      <rect x="286" y="56" width="86" height="28" fill="#c4ccd6"/>
+      <rect x="286" y="244" width="86" height="28" fill="#c4ccd6"/>
+      <circle cx="248" cy="76" r="22" fill="#64ff64" opacity=".35"/><rect x="238" y="66" width="20" height="20" fill="#64ff64"/>
     </g>
-    <rect x="70" y="0" width="500" height="58" rx="8" fill="#c9cdd4"/>
-    <text x="320" y="38" font-size="23" text-anchor="middle" fill="#1b1d21">your computer</text>
-    <g stroke="#1b1d21" stroke-width="2.5"><path d="M216 217 H172"/><path d="M422 217 H466"/><path d="M402 152 H466"/></g>
-    <text x="162" y="216" font-size="27" font-weight="700" fill="#c23f1c" text-anchor="end">BOOT</text>
+    <rect x="70" y="0" width="500" height="58" rx="8" fill="#2a3446"/>
+    <text x="320" y="38" font-size="23" text-anchor="middle" fill="#e6edf3">your computer</text>
+    <g stroke="#93a0b0" stroke-width="2.5"><path d="M216 217 H172"/><path d="M422 217 H466"/><path d="M402 152 H466"/></g>
+    <text x="162" y="216" font-size="27" font-weight="700" fill="#ff9d3c" text-anchor="end">BOOT</text>
     <text x="162" y="244" font-size="21" text-anchor="end">the one you use</text>
     <text x="476" y="160" font-size="25" font-weight="700">Light</text>
-    <text x="476" y="216" font-size="25" font-weight="700" fill="#555b66">RST</text>
-    <text x="476" y="244" font-size="21" fill="#555b66">just restarts it</text>
+    <text x="476" y="216" font-size="25" font-weight="700" fill="#93a0b0">RST</text>
+    <text x="476" y="244" font-size="21" fill="#93a0b0">just restarts it</text>
   </svg>
 </div>
 
 <h2>2. The color is the mode</h2>
-<table class="modes">
-  <tr><td><i style="background:#22c34a"></i><td class="name">STEALTH <span>green</span><td>Tiny nudge. Good for every day.<td class="often">every 30 to 120 s
-  <tr><td><i style="background:#2b59ff"></i><td class="name">NATURAL <span>blue</span><td>A few small steps<td class="often">every 5 to 30 s
-  <tr><td><i style="background:#a03cf0"></i><td class="name">GHOST <span>purple</span><td>Out and back to the same spot<td class="often">every 10 to 45 s
-  <tr><td><i style="background:#1fd6de"></i><td class="name">WIGGLE <span>cyan</span><td>Back and forth, to test it<td class="often">every 2 to 5 s
-  <tr><td><i style="background:#ffd21f"></i><td class="name">READING <span>yellow</span><td>Scrolls a little<td class="often">every 8 to 20 s
-  <tr><td><i style="background:#fff"></i><td class="name">HUMAN <span>white</span><td>A mix of the others<td class="often">every 8 to 40 s
-  <tr><td><i style="background:radial-gradient(#2b59ff,#dfe6ff)"></i><td class="name">OFF <span>slowly fading blue</span><td>Nothing<td class="often">never
-</table>
+<p class="note">Where the pointer goes: <svg width="22" height="22"><circle cx="11" cy="11" r="7.5" fill="none" stroke="#ff5c5c" stroke-width="3"/></svg> start <svg width="22" height="22"><circle cx="11" cy="11" r="5.5" fill="#ff5c5c"/></svg> stop <svg width="22" height="22"><circle cx="11" cy="11" r="9" fill="#ff5c5c"/></svg> starts and stops in the same place. One square is 10 by 10 pixels.</p>
+<div class="grid modes">
+  <div class="mode"><svg id="STEALTH" viewBox="0 0 380 176"><path d="M37.0 0V176M97.0 0V176M157.0 0V176M217.0 0V176M277.0 0V176M337.0 0V176M0 58.0H380M0 118.0H380" stroke="#1d2636" stroke-width="1.5"/><path d="M157.0 118.0L145.0 106.0M145.0 106.0L151.0 88.0M151.0 88.0L151.0 70.0M151.0 70.0L163.0 70.0M163.0 70.0L175.0 64.0M175.0 64.0L181.0 58.0M181.0 58.0L175.0 58.0M175.0 58.0L163.0 52.0M163.0 52.0L169.0 52.0M169.0 52.0L163.0 70.0M163.0 70.0L163.0 64.0M163.0 64.0L163.0 58.0M163.0 58.0L157.0 52.0M157.0 52.0L175.0 52.0M175.0 52.0L175.0 58.0M175.0 58.0L193.0 58.0M193.0 58.0L187.0 76.0M187.0 76.0L175.0 70.0M175.0 70.0L181.0 88.0M181.0 88.0L175.0 70.0M175.0 70.0L181.0 64.0M181.0 64.0L175.0 70.0M175.0 70.0L181.0 76.0M181.0 76.0L175.0 88.0M175.0 88.0L187.0 88.0M187.0 88.0L181.0 94.0M181.0 94.0L187.0 82.0M187.0 82.0L181.0 94.0M181.0 94.0L181.0 88.0M181.0 88.0L187.0 88.0M187.0 88.0L187.0 70.0M187.0 70.0L205.0 70.0M205.0 70.0L199.0 82.0M199.0 82.0L205.0 82.0M205.0 82.0L211.0 100.0M211.0 100.0L217.0 112.0M217.0 112.0L235.0 106.0M235.0 106.0L229.0 112.0M229.0 112.0L211.0 112.0M211.0 112.0L223.0 124.0" stroke="#64ff64" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="145.0" cy="106.0" r="3.2" fill="#64ff64"/><circle cx="151.0" cy="70.0" r="3.2" fill="#64ff64"/><circle cx="151.0" cy="88.0" r="3.2" fill="#64ff64"/><circle cx="157.0" cy="52.0" r="3.2" fill="#64ff64"/><circle cx="157.0" cy="118.0" r="3.2" fill="#64ff64"/><circle cx="163.0" cy="52.0" r="3.2" fill="#64ff64"/><circle cx="163.0" cy="58.0" r="3.2" fill="#64ff64"/><circle cx="163.0" cy="64.0" r="3.2" fill="#64ff64"/><circle cx="163.0" cy="70.0" r="3.2" fill="#64ff64"/><circle cx="169.0" cy="52.0" r="3.2" fill="#64ff64"/><circle cx="175.0" cy="52.0" r="3.2" fill="#64ff64"/><circle cx="175.0" cy="58.0" r="3.2" fill="#64ff64"/><circle cx="175.0" cy="64.0" r="3.2" fill="#64ff64"/><circle cx="175.0" cy="70.0" r="3.2" fill="#64ff64"/><circle cx="175.0" cy="88.0" r="3.2" fill="#64ff64"/><circle cx="181.0" cy="58.0" r="3.2" fill="#64ff64"/><circle cx="181.0" cy="64.0" r="3.2" fill="#64ff64"/><circle cx="181.0" cy="76.0" r="3.2" fill="#64ff64"/><circle cx="181.0" cy="88.0" r="3.2" fill="#64ff64"/><circle cx="181.0" cy="94.0" r="3.2" fill="#64ff64"/><circle cx="187.0" cy="70.0" r="3.2" fill="#64ff64"/><circle cx="187.0" cy="76.0" r="3.2" fill="#64ff64"/><circle cx="187.0" cy="82.0" r="3.2" fill="#64ff64"/><circle cx="187.0" cy="88.0" r="3.2" fill="#64ff64"/><circle cx="193.0" cy="58.0" r="3.2" fill="#64ff64"/><circle cx="199.0" cy="82.0" r="3.2" fill="#64ff64"/><circle cx="205.0" cy="70.0" r="3.2" fill="#64ff64"/><circle cx="205.0" cy="82.0" r="3.2" fill="#64ff64"/><circle cx="211.0" cy="100.0" r="3.2" fill="#64ff64"/><circle cx="211.0" cy="112.0" r="3.2" fill="#64ff64"/><circle cx="217.0" cy="112.0" r="3.2" fill="#64ff64"/><circle cx="223.0" cy="124.0" r="3.2" fill="#64ff64"/><circle cx="229.0" cy="112.0" r="3.2" fill="#64ff64"/><circle cx="235.0" cy="106.0" r="3.2" fill="#64ff64"/><circle cx="157.0" cy="118.0" r="7.5" fill="#0f1521" stroke="#ff5c5c" stroke-width="3"/><circle cx="223.0" cy="124.0" r="5.5" fill="#ff5c5c"/></svg><i style="--c:#64ff64"></i><div><b class="name">STEALTH <span>green</span></b><p>Tiny nudge, for every day</p><p class="often">every 30 to 120 s</p></div></div>
+  <div class="mode"><svg id="NATURAL" viewBox="0 0 380 176"><path d="M0.3 0V176M24.2 0V176M48.0 0V176M71.9 0V176M95.8 0V176M119.6 0V176M143.5 0V176M167.3 0V176M191.2 0V176M215.1 0V176M238.9 0V176M262.8 0V176M286.6 0V176M310.5 0V176M334.4 0V176M358.2 0V176M0 12.8H380M0 36.7H380M0 60.6H380M0 84.4H380M0 108.3H380M0 132.1H380M0 156.0H380" stroke="#1d2636" stroke-width="1.5"/><path d="M191.2 156.0L193.6 156.0L191.2 153.6L188.8 148.8L188.8 144.1L191.2 144.1M191.2 144.1L191.2 144.1L196.0 141.7L200.7 134.5L200.7 125.0L207.9 120.2L210.3 122.6L219.8 117.8L227.0 113.1L229.4 105.9L231.8 105.9L238.9 98.7L238.9 96.4L236.5 96.4M236.5 96.4L234.1 96.4L234.1 91.6L229.4 91.6L229.4 94.0L229.4 96.4L222.2 91.6L219.8 91.6L217.4 86.8L217.4 86.8L215.1 86.8L212.7 86.8L210.3 86.8L210.3 82.0L205.5 79.6L203.1 79.6L198.4 77.3M198.4 77.3L198.4 79.6L188.8 82.0L186.4 82.0L184.0 82.0L181.6 84.4L181.6 86.8L176.9 89.2L174.5 91.6L174.5 91.6L164.9 82.0L164.9 86.8L155.4 79.6M155.4 79.6L155.4 79.6L153.0 79.6L153.0 77.3L160.2 77.3L160.2 77.3L162.6 74.9L162.6 74.9L167.3 79.6L174.5 79.6L174.5 74.9L169.7 70.1L172.1 70.1L174.5 67.7L172.1 70.1L174.5 70.1L176.9 67.7M176.9 67.7L176.9 72.5L172.1 72.5L167.3 72.5L167.3 74.9M167.3 74.9L167.3 74.9L162.6 72.5L162.6 72.5L157.8 72.5L155.4 65.3L153.0 65.3L155.4 65.3L155.4 58.2L150.6 58.2L150.6 53.4L148.2 48.6L148.2 46.2L143.5 46.2L141.1 41.5L141.1 39.1L141.1 39.1L150.6 39.1L143.5 34.3L141.1 31.9L150.6 22.4M150.6 22.4L155.4 22.4L160.2 22.4L164.9 20.0L167.3 20.0L169.7 20.0L169.7 24.8L169.7 24.8L179.3 24.8L181.6 24.8L181.6 24.8L181.6 27.2L181.6 27.2L184.0 24.8L186.4 24.8" stroke="#6464ff" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150.6" cy="22.4" r="3.2" fill="#6464ff"/><circle cx="155.4" cy="79.6" r="3.2" fill="#6464ff"/><circle cx="167.3" cy="74.9" r="3.2" fill="#6464ff"/><circle cx="176.9" cy="67.7" r="3.2" fill="#6464ff"/><circle cx="186.4" cy="24.8" r="3.2" fill="#6464ff"/><circle cx="191.2" cy="144.1" r="3.2" fill="#6464ff"/><circle cx="198.4" cy="77.3" r="3.2" fill="#6464ff"/><circle cx="236.5" cy="96.4" r="3.2" fill="#6464ff"/><circle cx="191.2" cy="156.0" r="7.5" fill="#0f1521" stroke="#ff5c5c" stroke-width="3"/><circle cx="186.4" cy="24.8" r="5.5" fill="#ff5c5c"/></svg><i style="--c:#5b5cff"></i><div><b class="name">NATURAL <span>blue</span></b><p>A few small steps</p><p class="often">every 5 to 30 s</p></div></div>
+  <div class="mode"><svg id="GHOST" viewBox="0 0 380 176"><path d="M13.0 0V176M73.0 0V176M133.0 0V176M193.0 0V176M253.0 0V176M313.0 0V176M373.0 0V176M0 10.0H380M0 70.0H380M0 130.0H380" stroke="#1d2636" stroke-width="1.5"/><path d="M193.0 130.0L193.0 112.0L211.0 100.0L187.0 112.0L187.0 88.0L211.0 94.0L199.0 76.0L175.0 76.0L169.0 64.0L175.0 46.0L175.0 46.0L175.0 58.0L175.0 64.0L175.0 70.0L175.0 76.0L181.0 82.0L181.0 88.0L181.0 94.0L181.0 100.0L181.0 112.0L187.0 124.0L193.0 130.0L193.0 130.0" stroke="#d864ff" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="169.0" cy="64.0" r="3.2" fill="#d864ff"/><circle cx="175.0" cy="46.0" r="3.2" fill="#d864ff"/><circle cx="175.0" cy="58.0" r="3.2" fill="#d864ff"/><circle cx="175.0" cy="64.0" r="3.2" fill="#d864ff"/><circle cx="175.0" cy="70.0" r="3.2" fill="#d864ff"/><circle cx="175.0" cy="76.0" r="3.2" fill="#d864ff"/><circle cx="181.0" cy="82.0" r="3.2" fill="#d864ff"/><circle cx="181.0" cy="88.0" r="3.2" fill="#d864ff"/><circle cx="181.0" cy="94.0" r="3.2" fill="#d864ff"/><circle cx="181.0" cy="100.0" r="3.2" fill="#d864ff"/><circle cx="181.0" cy="112.0" r="3.2" fill="#d864ff"/><circle cx="187.0" cy="88.0" r="3.2" fill="#d864ff"/><circle cx="187.0" cy="112.0" r="3.2" fill="#d864ff"/><circle cx="187.0" cy="124.0" r="3.2" fill="#d864ff"/><circle cx="193.0" cy="112.0" r="3.2" fill="#d864ff"/><circle cx="193.0" cy="130.0" r="3.2" fill="#d864ff"/><circle cx="199.0" cy="76.0" r="3.2" fill="#d864ff"/><circle cx="211.0" cy="94.0" r="3.2" fill="#d864ff"/><circle cx="211.0" cy="100.0" r="3.2" fill="#d864ff"/><circle cx="193.0" cy="130.0" r="9" fill="#ff5c5c"/></svg><i style="--c:#d15cff"></i><div><b class="name">GHOST <span>purple</span></b><p>Out and back again</p><p class="often">every 10 to 45 s</p></div></div>
+  <div class="mode"><svg id="WIGGLE" viewBox="0 0 380 176"><path d="M34.0 0V176M94.0 0V176M154.0 0V176M214.0 0V176M274.0 0V176M334.0 0V176M0 28.0H380M0 88.0H380M0 148.0H380" stroke="#1d2636" stroke-width="1.5"/><path d="M154.0 88.0L226.0 88.0L154.0 88.0L226.0 88.0L154.0 88.0" stroke="#64ffff" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="154.0" cy="88.0" r="3.2" fill="#64ffff"/><circle cx="226.0" cy="88.0" r="3.2" fill="#64ffff"/><circle cx="154.0" cy="88.0" r="9" fill="#ff5c5c"/></svg><i style="--c:#5cf4ff"></i><div><b class="name">WIGGLE <span>cyan</span></b><p>Back and forth, to test it</p><p class="often">every 2 to 5 s</p></div></div>
+  <div class="mode"><svg id="READING" viewBox="0 0 380 176"><path d="M7.0 0V176M67.0 0V176M127.0 0V176M187.0 0V176M247.0 0V176M307.0 0V176M367.0 0V176M0 13.0H380M0 73.0H380M0 133.0H380" stroke="#1d2636" stroke-width="1.5"/><path d="M187.0 73.0L187.0 73.0L187.0 73.0L175.0 79.0L175.0 79.0M175.0 79.0L175.0 79.0L175.0 79.0L187.0 85.0L187.0 85.0L199.0 73.0L199.0 73.0L199.0 73.0M199.0 73.0L199.0 73.0L199.0 73.0L199.0 73.0L193.0 79.0L193.0 79.0L193.0 79.0L205.0 85.0M205.0 85.0L205.0 85.0L205.0 85.0L205.0 85.0M205.0 85.0L205.0 85.0L205.0 85.0L205.0 85.0L205.0 85.0L193.0 91.0M193.0 91.0L193.0 91.0L187.0 79.0L187.0 79.0M187.0 79.0L187.0 79.0L187.0 79.0M187.0 79.0L187.0 79.0L175.0 67.0L175.0 67.0L181.0 67.0L181.0 67.0L181.0 67.0M181.0 67.0L181.0 67.0L181.0 67.0L181.0 67.0L193.0 67.0L193.0 67.0L193.0 73.0L193.0 73.0M193.0 73.0L193.0 73.0L199.0 85.0L199.0 85.0L199.0 85.0L199.0 97.0L199.0 97.0L187.0 85.0L187.0 85.0M187.0 85.0L187.0 85.0L187.0 97.0L187.0 97.0L175.0 109.0L175.0 109.0M175.0 109.0L175.0 109.0L175.0 109.0L187.0 109.0L187.0 109.0L181.0 97.0M181.0 97.0L181.0 97.0L181.0 97.0L181.0 97.0L181.0 97.0L181.0 97.0M181.0 97.0L181.0 97.0L181.0 97.0L181.0 97.0L181.0 97.0" stroke="#ffd864" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="175.0" cy="67.0" r="3.2" fill="#ffd864"/><circle cx="175.0" cy="79.0" r="3.2" fill="#ffd864"/><circle cx="175.0" cy="109.0" r="3.2" fill="#ffd864"/><circle cx="181.0" cy="67.0" r="3.2" fill="#ffd864"/><circle cx="181.0" cy="97.0" r="3.2" fill="#ffd864"/><circle cx="187.0" cy="73.0" r="3.2" fill="#ffd864"/><circle cx="187.0" cy="79.0" r="3.2" fill="#ffd864"/><circle cx="187.0" cy="85.0" r="3.2" fill="#ffd864"/><circle cx="187.0" cy="97.0" r="3.2" fill="#ffd864"/><circle cx="187.0" cy="109.0" r="3.2" fill="#ffd864"/><circle cx="193.0" cy="67.0" r="3.2" fill="#ffd864"/><circle cx="193.0" cy="73.0" r="3.2" fill="#ffd864"/><circle cx="193.0" cy="79.0" r="3.2" fill="#ffd864"/><circle cx="193.0" cy="91.0" r="3.2" fill="#ffd864"/><circle cx="199.0" cy="73.0" r="3.2" fill="#ffd864"/><circle cx="199.0" cy="85.0" r="3.2" fill="#ffd864"/><circle cx="199.0" cy="97.0" r="3.2" fill="#ffd864"/><circle cx="205.0" cy="85.0" r="3.2" fill="#ffd864"/><circle cx="187.0" cy="73.0" r="7.5" fill="#0f1521" stroke="#ff5c5c" stroke-width="3"/><circle cx="181.0" cy="97.0" r="5.5" fill="#ff5c5c"/></svg><i style="--c:#ffd055"></i><div><b class="name">READING <span>yellow</span></b><p>Scrolls a little</p><p class="often">every 8 to 20 s</p></div></div>
+  <div class="mode"><svg id="HUMAN" viewBox="0 0 380 176"><path d="M37.6 0V176M84.5 0V176M131.4 0V176M178.3 0V176M225.2 0V176M272.1 0V176M319.0 0V176M365.9 0V176M0 15.3H380M0 62.2H380M0 109.1H380M0 156.0H380" stroke="#1d2636" stroke-width="1.5"/><path d="M225.2 62.2L229.9 62.2M229.9 62.2L220.5 57.5L239.2 52.8L220.5 66.9L229.9 81.0L239.2 66.9L220.5 66.9L234.6 76.3L234.6 76.3L234.6 76.3L234.6 76.3L234.6 71.6L229.9 66.9L229.9 62.2L225.2 62.2L229.9 62.2M229.9 62.2L220.5 57.5M220.5 57.5L225.2 57.5M225.2 57.5L206.4 38.8L197.0 29.4L206.4 43.4L201.7 38.8L215.8 29.4L201.7 43.4L215.8 62.2L229.9 71.6L243.9 66.9L243.9 66.9L239.2 66.9L234.6 66.9L234.6 66.9L234.6 66.9L229.9 62.2L229.9 62.2L225.2 57.5M225.2 57.5L220.5 48.1M220.5 48.1L248.6 48.1L220.5 48.1L248.6 48.1L220.5 48.1M220.5 48.1L220.5 48.1L211.1 48.1L211.1 48.1L206.4 48.1M206.4 48.1L206.4 52.8M206.4 52.8L206.4 57.5L192.3 76.3L197.0 85.7L197.0 95.0L183.0 81.0L168.9 81.0L173.6 76.3L154.8 57.5L145.4 48.1L145.4 48.1L154.8 48.1L164.2 52.8L168.9 52.8L173.6 52.8L178.3 52.8L183.0 52.8L187.7 52.8L197.0 52.8L206.4 52.8M206.4 52.8L206.4 34.1L201.7 38.8L201.7 38.8L197.0 34.1L201.7 34.1L197.0 29.4L197.0 29.4L197.0 29.4L192.3 20.0L192.3 29.4L201.7 34.1L201.7 29.4L201.7 29.4L192.3 20.0M192.3 20.0L187.7 20.0L183.0 24.7L183.0 24.7L173.6 29.4L168.9 34.1L154.8 34.1L154.8 29.4L154.8 29.4L154.8 29.4L154.8 34.1L154.8 34.1L159.5 29.4L150.1 34.1L150.1 43.4L140.8 43.4L140.8 43.4L136.1 24.7L145.4 43.4L131.4 34.1M131.4 34.1L136.1 43.4M136.1 43.4L145.4 48.1M145.4 48.1L150.1 43.4L150.1 29.4L150.1 34.1L150.1 24.7L164.2 34.1L164.2 29.4L168.9 29.4L173.6 43.4L173.6 48.1L173.6 48.1L178.3 48.1L173.6 38.8L173.6 57.5L173.6 57.5L154.8 43.4L173.6 38.8M173.6 38.8L173.6 38.8L173.6 38.8L173.6 38.8L178.3 43.4L178.3 43.4L178.3 43.4L178.3 34.1M178.3 34.1L178.3 34.1L178.3 34.1L173.6 29.4L173.6 29.4L173.6 29.4L183.0 29.4L183.0 29.4M183.0 29.4L164.2 20.0L154.8 29.4L173.6 34.1L178.3 38.8L197.0 43.4L211.1 57.5L201.7 48.1L211.1 62.2L220.5 43.4L225.2 48.1L243.9 66.9L243.9 66.9L239.2 66.9L234.6 66.9L234.6 62.2L225.2 57.5L220.5 52.8L215.8 52.8L215.8 52.8L215.8 52.8L211.1 52.8L206.4 48.1L206.4 43.4L201.7 38.8L197.0 34.1L197.0 34.1L192.3 34.1L187.7 34.1L183.0 29.4M183.0 29.4L187.7 34.1M187.7 34.1L187.7 43.4L183.0 48.1L183.0 48.1L183.0 48.1L197.0 52.8L201.7 57.5L197.0 62.2L192.3 62.2L187.7 81.0L183.0 81.0L183.0 95.0L183.0 109.1L183.0 109.1L173.6 127.9L178.3 146.6L187.7 141.9M187.7 141.9L187.7 137.2L192.3 137.2L197.0 137.2L201.7 137.2L197.0 137.2L201.7 137.2L201.7 137.2L201.7 141.9L215.8 141.9L229.9 141.9L229.9 141.9L234.6 132.6M234.6 132.6L234.6 127.9M234.6 127.9L229.9 118.5M229.9 118.5L225.2 132.6M225.2 132.6L211.1 141.9L211.1 141.9L211.1 146.6L225.2 127.9L211.1 141.9L215.8 156.0L215.8 156.0L215.8 156.0L215.8 156.0L215.8 151.3L215.8 146.6L215.8 141.9L220.5 141.9L225.2 137.2L225.2 137.2L225.2 137.2L225.2 137.2L225.2 132.6L225.2 132.6L225.2 132.6L225.2 132.6L225.2 132.6" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="131.4" cy="34.1" r="3.2" fill="#ffffff"/><circle cx="136.1" cy="43.4" r="3.2" fill="#ffffff"/><circle cx="145.4" cy="48.1" r="3.2" fill="#ffffff"/><circle cx="173.6" cy="38.8" r="3.2" fill="#ffffff"/><circle cx="178.3" cy="34.1" r="3.2" fill="#ffffff"/><circle cx="183.0" cy="29.4" r="3.2" fill="#ffffff"/><circle cx="187.7" cy="34.1" r="3.2" fill="#ffffff"/><circle cx="187.7" cy="141.9" r="3.2" fill="#ffffff"/><circle cx="192.3" cy="20.0" r="3.2" fill="#ffffff"/><circle cx="206.4" cy="48.1" r="3.2" fill="#ffffff"/><circle cx="206.4" cy="52.8" r="3.2" fill="#ffffff"/><circle cx="220.5" cy="48.1" r="3.2" fill="#ffffff"/><circle cx="220.5" cy="57.5" r="3.2" fill="#ffffff"/><circle cx="225.2" cy="57.5" r="3.2" fill="#ffffff"/><circle cx="225.2" cy="132.6" r="3.2" fill="#ffffff"/><circle cx="229.9" cy="62.2" r="3.2" fill="#ffffff"/><circle cx="229.9" cy="118.5" r="3.2" fill="#ffffff"/><circle cx="234.6" cy="127.9" r="3.2" fill="#ffffff"/><circle cx="234.6" cy="132.6" r="3.2" fill="#ffffff"/><circle cx="225.2" cy="62.2" r="7.5" fill="#0f1521" stroke="#ff5c5c" stroke-width="3"/><circle cx="225.2" cy="132.6" r="5.5" fill="#ff5c5c"/></svg><i style="--c:#ffffff"></i><div><b class="name">HUMAN <span>white</span></b><p>A mix of the others</p><p class="often">every 8 to 40 s</p></div></div>
+  <div class="mode off"><i style="--c:#3a3fc4"></i><div><b>OFF <span>slowly fades blue</span></b></div><p>Nothing moves</p></div>
+</div>
 
 <h2>3. The BOOT button</h2>
-<table>
-  <tr><td class="do">Tap<td class="see">New color<td>Next mode
-  <tr><td class="do">Tap twice<td class="see">New color<td>Back one mode
-  <tr><td class="do">Tap three times<td class="see">Blinks white<td>Light off, or on again
-  <tr><td class="do">Hold 1 second<td class="see"><i style="background:#ff9d1f"></i>Let go at amber<td>Pause, or carry on
-  <tr><td class="do">Hold 3 seconds<td class="see"><i style="background:#ee3cc4"></i>Let go at magenta<td>Change the brightness
-  <tr><td class="do">Hold 6 seconds<td class="see"><i style="background:#e8261c"></i>Let go at red<td>Back to how it came
-</table>
+<div class="grid">
+  <div class="card"><div><b>Tap</b><p>Next mode</p></div></div>
+  <div class="card"><div><b>Tap twice</b><p>Back one mode</p></div></div>
+  <div class="card"><div><b>Tap three times</b><p>Light off, or on again</p></div></div>
+</div>
+<div class="panel hold">
+  <b>Hold, and let go at the color you want</b>
+  <div class="bar">
+    <div style="--c:#2a3446"><span>right away</span><p>just a tap</p></div>
+    <div style="--c:#ff9d1f"><span>1 second, amber</span><p>Pause, or carry on</p></div>
+    <div style="--c:#ee4fd0"><span>3 seconds, magenta</span><p>Change the brightness</p></div>
+    <div style="--c:#ff3b30"><span>6 seconds, red</span><p>Back to how it came</p></div>
+  </div>
+</div>
 
 <h2>If something's off</h2>
-<table class="help">
-  <tr><td>The light slowly fades amber<td>It's paused. Hold BOOT for 1 second.
-  <tr><td>No light, but the mouse still moves<td>The light is switched off. Tap BOOT three times.
-  <tr><td>A drive pops up, or anything else<td>Unplug it and plug it back in.
-</table>
+<div class="panel help">
+  <div><p>The light slowly fades amber</p><p>It's paused. Hold BOOT for 1 second.</p></div>
+  <div><p>No light, but the mouse still moves</p><p>The light is switched off. Tap BOOT three times.</p></div>
+  <div><p>A drive pops up, or anything else</p><p>Unplug it and plug it back in.</p></div>
+</div>
 </html>
