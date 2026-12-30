@@ -1,17 +1,19 @@
 # CatsAway
 
-Mouse jiggler for the [Adafruit Trinkey QT2040](https://www.adafruit.com/product/5056), a small USB stick with one button. The computer sees a normal USB mouse that moves a little every now and then, so the screen doesn't lock. There's nothing to install on the computer.
+Mouse jiggler for the [Adafruit Trinkey QT2040](https://www.adafruit.com/product/5056), a small USB stick with a button and a light. The computer sees a normal USB mouse that moves a little every now and then, so the screen doesn't lock. There's nothing to install on the computer.
+
+If yours is already set up, the [quick start](docs/images/quickstart.jpg) is all you need: one page to print or send to somebody. There's a [text version](CHEATSHEET.md) too.
 
 It also runs on the [QT Py RP2040](https://www.adafruit.com/product/4900).
 
 ## Setup
 
-1. Hold the button while you plug the stick in. A drive called `RPI-RP2` shows up.
+1. Hold the BOOT button while you plug the stick in. A drive called `RPI-RP2` shows up.
 2. Download CircuitPython for the [Trinkey](https://circuitpython.org/board/adafruit_qt2040_trinkey/) or the [QT Py](https://circuitpython.org/board/adafruit_qtpy_rp2040/) and drag the `.uf2` file onto that drive. The stick restarts and a drive called `CIRCUITPY` shows up.
 3. Copy everything inside this repo's `device` folder onto `CIRCUITPY`.
 4. Eject it, unplug it, and plug it back in.
 
-The light ends up green. Tap the button until it's cyan and the pointer should move every few seconds.
+The light ends up green. Tap BOOT until it's cyan and the pointer should move every few seconds.
 
 ## Modes
 
@@ -33,6 +35,8 @@ The pointer stays within about 60 pixels of where you left it. When the computer
 
 ## Button
 
+This is the one marked BOOT. The other one, RST, only restarts the stick.
+
 | Do this | The light | What happens |
 |---|---|---|
 | Tap | flashes in the new color | Next mode |
@@ -42,13 +46,13 @@ The pointer stays within about 60 pixels of where you left it. When the computer
 | Hold for 3 seconds | magenta | Brightness: low, medium, high |
 | Hold for 6 seconds | red | Reset |
 
-Let go when the light has the color you want. The mode, the brightness, and whether the light is on are remembered when you unplug it. There's a [one-page version](CHEATSHEET.md) to print.
+Let go when the light has the color you want. The mode, the brightness, and whether the light is on are remembered when you unplug it.
 
 ## Changing things
 
 Settings are in [`config.py`](device/config.py): the mouse name the computer sees, the timing of each mode, how far the pointer can wander, and the brightness.
 
-The drive is hidden once the stick is running. To get it back, plug the stick in, then press the button within two or three seconds, while the light is yellow or white. Don't hold it while plugging in, that starts the loader from step 1.
+The drive is hidden once the stick is running. To get it back, plug the stick in, then press BOOT within two or three seconds, while the light is yellow or white. Don't hold it while plugging in, that starts the loader from step 1.
 
 If you connect a 128x32 SSD1306 display to the STEMMA QT port, it shows the mode, the number of moves, and the time. It needs `adafruit_displayio_ssd1306.mpy` and the `adafruit_display_text` folder from the [CircuitPython libraries](https://circuitpython.org/libraries) in `CIRCUITPY/lib`.
 

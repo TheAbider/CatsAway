@@ -436,6 +436,11 @@ class ThePages(unittest.TestCase):
             for name, _, shortest, longest in config.MODES[:-1]:
                 self.assertIn(f"{shortest} to {longest} s", rows[name], page)
 
+    def test_the_quick_start(self):
+        with open(os.path.join(HERE, "..", "docs", "quickstart.html"), encoding="utf-8") as f:
+            rows = re.findall(r'class="name">([A-Z]+) .*?class="often">every (.*)', f.read())
+        self.assertEqual(rows, [(m[0], f"{m[2]} to {m[3]} s") for m in config.MODES[:-1]])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 
 ## Modes
 
-Tap the button to switch.
+Tap BOOT to switch.
 
 | Light | Mode | What the pointer does |
 |---|---|---|
@@ -15,6 +15,8 @@ Tap the button to switch.
 | breathes blue | **OFF** | nothing |
 
 ## Button
+
+This is the one marked BOOT. The other one, RST, only restarts the stick.
 
 | Do this | The light | What happens |
 |---|---|---|
@@ -31,5 +33,5 @@ Let go when the light has the color you want. If you let go before amber, it cou
 
 - The mode, the brightness, and whether the light is on are remembered when you unplug it. A pause isn't.
 - If the light breathes amber, it's paused. Hold the button for a second to carry on.
-- To change files, plug the stick in, then press the button while the light is yellow or white.
+- To change files, plug the stick in, then press BOOT while the light is yellow or white.
 - If something seems wrong, unplug it and plug it back in.

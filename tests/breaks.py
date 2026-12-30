@@ -132,6 +132,8 @@ def notice(number):
             shutil.copytree(os.path.join(ROOT, part), os.path.join(folder, part), ignore=shutil.ignore_patterns("__pycache__"))
         for page in ("README.md", "CHEATSHEET.md"):
             shutil.copy(os.path.join(ROOT, page), folder)
+        os.mkdir(os.path.join(folder, "docs"))
+        shutil.copy(os.path.join(ROOT, "docs", "quickstart.html"), os.path.join(folder, "docs"))
         path = os.path.join(folder, "device", name)
         with open(path, encoding="utf-8", newline="") as f:
             text = f.read()
