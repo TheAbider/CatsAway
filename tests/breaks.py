@@ -33,6 +33,10 @@ BREAKS = [
     ("code.py", "started = clock()\n", "started = clock()\nrandom.seed(1)\n"),
     ("code.py", "        display.update(cat, started, now)", "        pass"),
     ("code.py", "    power.switch_to_output(True)", "    power.switch_to_output(False)"),
+    # safemode.py
+    ("safemode.py", "!= supervisor", "== supervisor"),
+    ("safemode.py", "    time.sleep(1)\n", ""),
+    ("safemode.py", "    microcontroller.reset()\n", ""),
     # button.py
     ("button.py", "    STEADY = 15", "    STEADY = 0"),
     ("button.py", "    STEADY = 15", "    STEADY = 60"),
@@ -110,6 +114,7 @@ BREAKS = [
 FIRST = {
     "boot.py": "PluggingIn",
     "code.py": "PluggingIn",
+    "safemode.py": "Crashing",
     "button.py": "TheButton",
     "jiggler.py": "TheButton",
     "light.py": "TheLight",

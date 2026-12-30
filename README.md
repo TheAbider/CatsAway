@@ -4,8 +4,6 @@ Mouse jiggler for the [Adafruit Trinkey QT2040](https://www.adafruit.com/product
 
 It also runs on the [QT Py RP2040](https://www.adafruit.com/product/4900).
 
-Version 3 is a rewrite that has only run on a simulated stick so far. If you want the version that's been used for real, get [2.0.0](https://github.com/TheAbider/CatsAway/releases/tag/v2.0.0).
-
 ## Setup
 
 1. Hold the button while you plug the stick in. A drive called `RPI-RP2` shows up.

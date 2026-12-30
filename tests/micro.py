@@ -41,4 +41,5 @@ for presses, after in (
 
 s = Stick(random).press((700, 100)).plug_in(20)
 assert s.hidden == [] and s.error is None
+assert Stick(random).crash("HARD_FAULT") and not Stick(random).crash("USER")
 print("all fine")

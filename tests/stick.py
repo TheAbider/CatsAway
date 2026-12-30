@@ -233,6 +233,31 @@ class Stick:
             for ours in OURS:
                 sys.modules.pop(ours, None)
 
+    def crash(self, reason):
+        """The chip crashed, and CircuitPython runs safemode.py instead of everything else. Returns True if that starts over."""
+
+        class Reset(Exception):
+            pass
+
+        def reset():
+            raise Reset
+
+        reasons = Module(USER="USER", HARD_FAULT="HARD_FAULT", BROWNOUT="BROWNOUT")
+        theirs = self._modules
+        self._modules = lambda: {
+            "time": Module(sleep=self._sleep),
+            "microcontroller": Module(reset=reset),
+            "supervisor": Module(runtime=Module(safe_mode_reason=reason), SafeModeReason=reasons),
+        }
+        self.end = None
+        try:
+            self._run("safemode.py")
+        except Reset:
+            return True
+        finally:
+            self._modules = theirs
+        return False
+
     def plug_in(self, seconds):
         """Boots and runs for this long, then gets pulled out. Afterwards everything it did is in the lists above."""
         self.hidden, self.identity, self.offered = [], None, ("keyboard", "mouse", "consumer control")
