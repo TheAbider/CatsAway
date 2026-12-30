@@ -31,7 +31,7 @@ Tap to switch. The light shows which one is on.
 
 The pointer stays within about 60 pixels of where you left it. When the computer goes to sleep, the stick doesn't wake it up.
 
-![Pointer paths for each mode, drawn by running the movement code. One square is 10 by 10 pixels.](docs/images/moves.png)
+![Quick start: how to plug it in, the modes with their pointer paths, what the button does, and what to do if something's off.](docs/images/quickstart.jpg)
 
 ## Button
 
@@ -55,6 +55,10 @@ Settings are in [`config.py`](device/config.py): the mouse name the computer see
 The drive is hidden once the stick is running. To get it back, plug the stick in, then press BOOT within two or three seconds, while the light is yellow or white. Don't hold it while plugging in, that starts the loader from step 1.
 
 If you connect a 128x32 SSD1306 display to the STEMMA QT port, it shows the mode, the number of moves, and the time. It needs `adafruit_displayio_ssd1306.mpy` and the `adafruit_display_text` folder from the [CircuitPython libraries](https://circuitpython.org/libraries) in `CIRCUITPY/lib`.
+
+## Case
+
+[This printed cover](https://www.printables.com/model/533853-adafruit-trinkey-qt2040-case) by Spacehuhn fits the Trinkey. In white or see-through plastic it also blends the light into one color. It needs four M2.5 screws, 4 mm long.
 
 ## If it doesn't work
 
