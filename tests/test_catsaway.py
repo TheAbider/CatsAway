@@ -364,6 +364,17 @@ class TheComputer(unittest.TestCase):
         self.assertEqual((str(s.error), s.restarts), ("something nobody thought of", 0))
 
 
+class Crashing(unittest.TestCase):
+    def test_after_a_crash_of_the_chip_it_starts_over(self):
+        for reason in ("HARD_FAULT", "BROWNOUT"):
+            s = stick()
+            self.assertTrue(s.crash(reason))
+            self.assertGreaterEqual(s.now, 1000)  # not in a mad rush
+
+    def test_who_asked_for_the_drive_gets_it(self):
+        self.assertFalse(stick().crash("USER"))
+
+
 class TheLight(unittest.TestCase):
     def test_every_mode_has_its_color(self):
         for name, base, _, _ in config.MODES[:-1]:

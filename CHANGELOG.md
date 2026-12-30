@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0 (2026-12-30)
+
+The first version 3 that has run on a real stick, a Trinkey QT2040 with CircuitPython 10.2.1.
+
+- If the chip itself crashes, the stick starts over. Before, CircuitPython stopped in its safe mode until somebody unplugged the stick. That's the new file `safemode.py`.
+
 ## 3.0.0-beta.1 (2026-12-27)
 
 A rewrite with a new name: the Trinkey Mouse Jiggler is now **CatsAway**. The modes, the button, the colors, and your saved settings are the same as before. It's a beta because it has only run on a simulated stick so far.
