@@ -62,10 +62,12 @@ If you connect a 128x32 SSD1306 display to the STEMMA QT port, it shows the mode
 
 ## If it doesn't work
 
-- **The light never comes on:** check that you installed CircuitPython for your exact board, and try another USB port.
-- **The pointer doesn't move:** if the light breathes amber, it's paused. Hold the button for a second.
-- **The computer still shows the old mouse name:** unplug it and plug it back in.
-- **Anything else:** do the setup again from step 1.
+| What you see | What to do |
+|---|---|
+| The light never comes on | Check that you installed CircuitPython for your exact board, and try another USB port |
+| The pointer doesn't move | If the light breathes amber, it's paused. Hold the button for a second |
+| The computer still shows the old mouse name | Unplug the stick and plug it back in |
+| Something else | Do the setup again from step 1 |
 
 ## Coming from version 2
 
