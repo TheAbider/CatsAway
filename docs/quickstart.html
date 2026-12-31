@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- The source of images/quickstart.jpg. After a change: python docs/draw.py -->
+<!-- The source of images/quickstart.jpg and, from a narrow window, images/quickstart-phone.jpg. After a change: python docs/draw.py -->
 <html lang="en">
 <meta charset="utf-8">
 <title>CatsAway quick start</title>
@@ -34,6 +34,26 @@ b span { font-weight: 400; font-size: 24px; }
 .help { padding: 6px 24px; }
 .help div { display: grid; grid-template-columns: 480px 1fr; padding: 10px 0; }
 .help div + div { border-top: 2px solid #1d2636; }
+@media (max-width: 800px) {
+  body { width: 720px; height: 3264px; padding: 32px 24px; font-size: 28px; }
+  h1 { font-size: 56px; }
+  h2 { font-size: 36px; margin-top: 36px; }
+  b { font-size: 30px; }
+  b span { font-size: 27px; }
+  .note { font-size: 26px; }
+  .plug { grid-template-columns: 1fr; gap: 24px; padding: 24px 12px 24px; }
+  .plug div { padding: 0 12px; }
+  .plug svg { width: 100%; height: auto; }
+  .mode { grid-column: span 6; gap: 0 12px; }
+  .mode i, .mode div { margin-left: 14px; }
+  .off { grid-column: span 12; grid-template-columns: 32px 340px 1fr; }
+  .card { grid-column: span 12; }
+  .card div { display: grid; grid-template-columns: 250px 1fr; align-items: baseline; width: 100%; }
+  .bar { grid-template-columns: 1fr; gap: 14px; }
+  .bar div { display: grid; grid-template-columns: 290px 1fr; border-top: 0; border-left: 14px solid var(--c); padding: 4px 0 4px 16px; }
+  .help div { grid-template-columns: 1fr; padding: 14px 0; }
+  .help p:first-child { color: #93a0b0; }
+}
 </style>
 
 <h1>CatsAway quick start</h1>

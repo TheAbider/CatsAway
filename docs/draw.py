@@ -1,4 +1,5 @@
-"""Draws images/quickstart.jpg: puts the pointer paths into quickstart.html, then takes a picture of the page.
+"""Draws images/quickstart.jpg and images/quickstart-phone.jpg: puts the pointer paths into quickstart.html, then takes a picture of the page,
+once wide and once narrow.
 
 python docs/draw.py [path to Chrome]      needs Chrome and Pillow
 
@@ -75,13 +76,14 @@ def main():
         text, found = re.subn(rf'(<svg id="{name}"[^>]*>).*?(</svg>)', lambda m, d=drawing(name): m[1] + d + m[2], text, flags=re.S)
         assert found == 1, name
     page.write_text(text, encoding="utf-8", newline="\n")
-    size = re.search(r"body \{ width: (\d+)px; height: (\d+)px", text)
+    sizes = re.findall(r"body \{ width: (\d+)px; height: (\d+)px", text)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-        shot = Path(folder) / "shot.png"
-        subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={folder}/chrome", "--force-device-scale-factor=2",
-                        f"--window-size={size[1]},{size[2]}", f"--screenshot={shot}", page.as_uri()], capture_output=True, timeout=60, check=True)
-        with Image.open(shot) as picture:
-            picture.convert("RGB").save(DOCS / "images" / "quickstart.jpg", quality=90, optimize=True)
+        for (wide, high), (name, sharp, quality) in zip(sizes, (("quickstart", 2, 90), ("quickstart-phone", 1.5, 80)), strict=True):
+            shot = Path(folder) / f"{name}.png"
+            subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={folder}/chrome", f"--force-device-scale-factor={sharp}",
+                            f"--window-size={wide},{high}", f"--screenshot={shot}", page.as_uri()], capture_output=True, timeout=60, check=True)
+            with Image.open(shot) as picture:
+                picture.convert("RGB").save(DOCS / "images" / f"{name}.jpg", quality=quality, optimize=True)
 
 
 if __name__ == "__main__":

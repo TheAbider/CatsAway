@@ -31,7 +31,10 @@ Tap to switch. The light shows which one is on.
 
 The pointer stays within about 60 pixels of where you left it. When the computer goes to sleep, the stick doesn't wake it up.
 
-![Quick start: how to plug it in, the modes with their pointer paths, what the button does, and what to do if something's off.](docs/images/quickstart.jpg)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/quickstart-phone.jpg">
+  <img alt="Quick start: how to plug it in, the modes with their pointer paths, what the button does, and what to do if something's off." src="docs/images/quickstart.jpg">
+</picture>
 
 ## Button
 
